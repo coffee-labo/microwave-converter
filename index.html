@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>電子レンジ 500W・600W 変換アプリ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <section class="card" aria-label="電子レンジ加熱時間変換">
+      <header class="header">
+        <div class="badge">電子レンジ時間変換</div>
+        <h1>500W ⇄ 600W 変換アプリ</h1>
+        <p class="subtitle">レシピや食品表示の加熱時間をかんたんに変換します</p>
+      </header>
+
+      <!-- ワット数切り替え -->
+      <div class="section">
+        <label class="section-label">変換する向きを選んでください</label>
+        <div class="mode-switch" role="group" aria-label="ワット数の切り替え">
+          <button
+            type="button"
+            class="mode-btn is-active"
+            id="btn-600to500"
+            data-mode="600to500"
+            aria-pressed="true"
+          >
+            <span class="mode-from">600W</span>
+            <span class="mode-arrow">→</span>
+            <span class="mode-to">500W</span>
+          </button>
+          <button
+            type="button"
+            class="mode-btn"
+            id="btn-500to600"
+            data-mode="500to600"
+            aria-pressed="false"
+          >
+            <span class="mode-from">500W</span>
+            <span class="mode-arrow">→</span>
+            <span class="mode-to">600W</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 時間選択フォーム -->
+      <form id="converter-form" class="section" novalidate>
+        <label class="section-label" id="input-time-label">
+          <span id="from-watt-label">600W</span> の加熱時間
+        </label>
+
+        <div class="time-select-group">
+          <div class="select-wrapper">
+            <select id="minutes-select" name="minutes" aria-label="分">
+              <option value="0">0</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+              <option value="11">11</option>
+              <option value="12">12</option>
+              <option value="13">13</option>
+              <option value="14">14</option>
+              <option value="15">15</option>
+              <option value="16">16</option>
+              <option value="17">17</option>
+              <option value="18">18</option>
+              <option value="19">19</option>
+              <option value="20">20</option>
+              <option value="21">21</option>
+              <option value="22">22</option>
+              <option value="23">23</option>
+              <option value="24">24</option>
+              <option value="25">25</option>
+              <option value="26">26</option>
+              <option value="27">27</option>
+              <option value="28">28</option>
+              <option value="29">29</option>
+              <option value="30">30</option>
+            </select>
+            <span class="unit">分</span>
+          </div>
+
+          <div class="select-wrapper">
+            <select id="seconds-select" name="seconds" aria-label="秒">
+              <option value="0">0</option>
+              <option value="10">10</option>
+              <option value="20">20</option>
+              <option value="30">30</option>
+              <option value="40">40</option>
+              <option value="50">50</option>
+            </select>
+            <span class="unit">秒</span>
+          </div>
+        </div>
+
+        <p id="error-message" class="error-message" role="alert" hidden></p>
+
+        <button type="submit" id="convert-btn" class="convert-btn">
+          変換する
+        </button>
+      </form>
+
+      <!-- 変換結果エリア -->
+      <div id="result-box" class="result-box is-empty" aria-live="polite">
+        <p id="result-placeholder" class="result-placeholder">
+          時間を選んで「変換する」を押すと<br>目安の加熱時間が表示されます
+        </p>
+
+        <div id="result-content" class="result-content" hidden>
+          <p id="result-summary" class="result-summary"></p>
+          <div class="result-main">
+            <span id="result-watt" class="result-watt">500W</span>
+            <span id="result-time" class="result-time">1分50秒</span>
+          </div>
+          <p id="result-note" class="result-note"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
